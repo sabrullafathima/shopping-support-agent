@@ -30,12 +30,12 @@ except Exception as e:
 
 @tool
 def get_order(order_id:str):
-    """ Get the current status of an ecommerce order"""
+    """Get the current status of an ecommerce order. Order IDs look like ORD-1001."""
     return db_service.get_order(order_id)
 
 @tool
 def cancel_order(order_id:str):
-    """Cancel an ecommerce order"""
+    """Cancel an ecommerce order. Order IDs look like ORD-1001."""
     return db_service.cancel_order(order_id)
 
 # ==================================

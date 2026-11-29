@@ -45,7 +45,7 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 # ---------- Input ----------
-if question := st.chat_input("e.g. What's the status of order 1234?"):
+if question := st.chat_input("e.g. Where is order ORD-1002?"):
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)
