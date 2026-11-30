@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-labelledby="t" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Shopping Support Agent built with LangChain: Python functions become tools with the @tool decorator, and the LLM chooses between get_order and cancel_order instead of a hand-written if/elif router</title>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .shine { animation: shine 8s ease-in-out infinite; }
+    @keyframes shine { 0% { transform: skewX(-18deg) translateX(0); } 55%,100% { transform: skewX(-18deg) translateX(1300px); } }
+    .packet { animation: travel 10s linear infinite; }
+    @keyframes travel { 0% { transform: translateX(0); opacity: 0; } 2% { opacity: 1; } 82% { transform: translateX(836px); opacity: 1; } 86%,100% { transform: translateX(836px); opacity: 0; } }
+    .act { opacity: 0; animation: act 10s ease-out infinite; }
+    @keyframes act { 0% { opacity: 0; } 3% { opacity: 1; } 20% { opacity: 1; } 30%,100% { opacity: 0; } }
+    .n1 { animation-delay: .7s; } .n2 { animation-delay: 2.3s; } .n3 { animation-delay: 4s; } .n4 { animation-delay: 5.7s; } .n5 { animation-delay: 7.3s; }
+    .flow { stroke-dasharray: 5 6; animation: flow 1.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -11; } }
+    .pulse { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    .v { opacity: 0; animation: v 9s ease-out infinite; }
+    @keyframes v { 0% { opacity: 0; transform: translateY(5px); } 4%,28% { opacity: 1; transform: translateY(0); } 33%,100% { opacity: 0; transform: translateY(0); } }
+    .v1 { animation-delay: 0s; } .v2 { animation-delay: 3s; } .v3 { animation-delay: 6s; }
+    .w { opacity: 0; animation: w 8s ease-out infinite; }
+    @keyframes w { 0% { opacity: 0; transform: translateY(5px); } 4%,44% { opacity: 1; transform: translateY(0); } 50%,100% { opacity: 0; transform: translateY(0); } }
+    .w2 { animation-delay: 4s; }
+    .conv { opacity: 0; animation: conv 6s ease-in-out infinite; }
+    @keyframes conv { 0% { opacity: 0; } 10%,40% { opacity: 1; } 55%,100% { opacity: 0; } }
+    .c2 { animation-delay: 1.4s; } .c3 { animation-delay: 2.8s; }
+    .arrowflow { stroke-dasharray: 4 4; animation: flow .9s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .shine, .packet, .flow, .pulse, .arrowflow { animation: none; } .act { animation: none; opacity: .4; } .v, .w, .conv { animation: none; opacity: 0; } .v1, .w1, .conv { opacity: 1; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14202B"/><stop offset="1" stop-color="#0A1218"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 60) scale(340)"><stop offset="0" stop-color="#3FB8AF" stop-opacity=".16"/><stop offset="1" stop-color="#3FB8AF" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8FA3B0" stroke-opacity=".07"/></pattern>
+    <clipPath id="panel"><rect x="1" y="1" width="898" height="488" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="900" height="490" fill="url(#bg)"/><rect width="900" height="490" fill="url(#grid)"/><rect width="900" height="490" fill="url(#glow)"/>
+    <rect x="0" y="0" width="5" height="490" fill="#3FB8AF" fill-opacity=".9"/>
+
+    <!-- header -->
+    <text class="mono" x="32" y="36" font-size="11" fill="#3FB8AF">ai agent project · langchain tool calling</text>
+    <text class="sans" x="32" y="74" font-size="28" font-weight="800" fill="#EDE6D8">Shopping Support Agent</text>
+    <text class="sans" x="32" y="97" font-size="12.5" fill="#8FA3B0">Get order status and cancel orders. The LLM picks the tool, not a human.</text>
+
+    <!-- header: tool picked -->
+    <text class="mono" x="600" y="36" font-size="11" fill="#8FA3B0">LLM picks →</text>
+    <g class="w w1"><rect x="600" y="48" width="268" height="34" rx="17" fill="#3FB8AF" fill-opacity=".1" stroke="#3FB8AF" stroke-opacity=".7"/><text class="mono" x="734" y="69" font-size="11" font-weight="700" fill="#3FB8AF" text-anchor="middle">“where is my order?” → get_order</text></g>
+    <g class="w w2"><rect x="600" y="48" width="268" height="34" rx="17" fill="#F2A33A" fill-opacity=".1" stroke="#F2A33A" stroke-opacity=".7"/><text class="mono" x="734" y="69" font-size="11" font-weight="700" fill="#F2A33A" text-anchor="middle">“please cancel ORD-1002” → cancel_order</text></g>
+
+    <!-- LEFT PANEL: before -->
+    <rect x="32" y="118" width="410" height="140" rx="12" fill="#D9655B" fill-opacity=".05" stroke="#D9655B" stroke-opacity=".4" stroke-dasharray="4 4"/>
+    <text class="mono" x="48" y="138" font-size="10.5" fill="#D9655B">BEFORE · a human decides the tool</text>
+    <text class="mono" x="48" y="164" font-size="9.5" fill="#C9D3D9">if "status" in msg: get_order()</text>
+    <text class="mono" x="48" y="182" font-size="9.5" fill="#C9D3D9">elif "cancel" in msg: cancel_order()</text>
+    <text class="mono" x="48" y="200" font-size="9.5" fill="#C9D3D9">else: ???</text>
+    <text class="sans" x="48" y="232" font-size="10.5" fill="#8FA3B0">Every new phrasing needs a new</text>
+    <text class="sans" x="48" y="246" font-size="10.5" fill="#8FA3B0">hand-written rule.</text>
+
+    <g class="v v1"><rect x="268" y="150" width="164" height="26" rx="13" fill="#0F1A23" stroke="#34495A"/><text class="sans" x="350" y="167" font-size="10.5" fill="#EDE6D8" text-anchor="middle">“cancel ORD-1001”</text>
+      <rect x="268" y="184" width="164" height="24" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-opacity=".7"/><text class="sans" x="350" y="200" font-size="10.5" font-weight="700" fill="#3FB8AF" text-anchor="middle">✓ matched “cancel”</text></g>
+    <g class="v v2"><rect x="268" y="150" width="164" height="26" rx="13" fill="#0F1A23" stroke="#34495A"/><text class="sans" x="350" y="167" font-size="10.5" fill="#EDE6D8" text-anchor="middle">“I don’t want it anymore”</text>
+      <rect x="268" y="184" width="164" height="24" rx="12" fill="#D9655B" fill-opacity=".12" stroke="#D9655B" stroke-opacity=".7"/><text class="sans" x="350" y="200" font-size="10.5" font-weight="700" fill="#D9655B" text-anchor="middle">✗ no keyword matched</text></g>
+    <g class="v v3"><rect x="268" y="150" width="164" height="26" rx="13" fill="#0F1A23" stroke="#34495A"/><text class="sans" x="350" y="167" font-size="10.5" fill="#EDE6D8" text-anchor="middle">“where’s my stuff?”</text>
+      <rect x="268" y="184" width="164" height="24" rx="12" fill="#D9655B" fill-opacity=".12" stroke="#D9655B" stroke-opacity=".7"/><text class="sans" x="350" y="200" font-size="10.5" font-weight="700" fill="#D9655B" text-anchor="middle">✗ no keyword matched</text></g>
+
+    <!-- RIGHT PANEL: function -> tool -->
+    <rect x="458" y="118" width="410" height="140" rx="12" fill="#3FB8AF" fill-opacity=".05" stroke="#3FB8AF" stroke-opacity=".5"/>
+    <text class="mono" x="474" y="138" font-size="10.5" fill="#3FB8AF">HOW A FUNCTION BECOMES A TOOL</text>
+
+    <rect x="470" y="148" width="184" height="72" rx="8" fill="#0F1A23" stroke="#34495A"/>
+    <rect class="conv" x="470" y="148" width="184" height="72" rx="8" fill="#F2A33A" fill-opacity=".1" stroke="#F2A33A" stroke-width="1.3"/>
+    <text class="mono" x="478" y="162" font-size="8.5" fill="#F2A33A">@tool</text>
+    <text class="mono" x="478" y="174" font-size="8.5" fill="#C9D3D9">def get_order(order_id:str):</text>
+    <text class="mono" x="486" y="186" font-size="8.5" fill="#8FA3B0">"""Get the current status…"""</text>
+    <text class="mono" x="486" y="198" font-size="8.5" fill="#C9D3D9">return db_service.get_order(…)</text>
+    <text class="mono" x="478" y="213" font-size="8" fill="#8FA3B0">plain Python function</text>
+
+    <line class="arrowflow" x1="658" y1="184" x2="692" y2="184" stroke="#3FB8AF" stroke-width="1.6"/>
+    <path d="M692 179 l7 5 l-7 5 z" fill="#3FB8AF"/>
+    <text class="mono" x="672" y="176" font-size="8" fill="#3FB8AF" text-anchor="middle">@tool</text>
+
+    <rect x="702" y="148" width="154" height="72" rx="8" fill="#0F1A23" stroke="#34495A"/>
+    <rect class="conv c2" x="702" y="148" width="154" height="72" rx="8" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.3"/>
+    <text class="mono" x="710" y="162" font-size="8.5" fill="#EDE6D8">{ "name": "get_order",</text>
+    <text class="mono" x="716" y="174" font-size="8.5" fill="#8FA3B0">"description": "…status",</text>
+    <text class="mono" x="716" y="186" font-size="8.5" fill="#8FA3B0">"parameters": {</text>
+    <text class="mono" x="722" y="198" font-size="8.5" fill="#8FA3B0">"order_id": "string" } }</text>
+    <text class="mono" x="710" y="213" font-size="8" fill="#3FB8AF">JSON schema for the LLM</text>
+
+    <rect x="470" y="228" width="386" height="22" rx="11" fill="#0D161E" stroke="#3FB8AF" stroke-opacity=".5"/>
+    <rect class="conv c3" x="470" y="228" width="386" height="22" rx="11" fill="#3FB8AF" fill-opacity=".14" stroke="#3FB8AF"/>
+    <text class="mono" x="663" y="243" font-size="9" fill="#3FB8AF" text-anchor="middle">TOOLS = {…}  →  llm.bind_tools(list(TOOLS.values()))</text>
+
+    <!-- NOW section -->
+    <circle class="pulse" cx="40" cy="285" r="3.5" fill="#3FB8AF"/>
+    <text class="mono" x="52" y="289" font-size="10.5" fill="#3FB8AF">NOW · the LLM chooses the tool, no if/elif router</text>
+    <rect x="708" y="272" width="160" height="22" rx="11" fill="#F2A33A" fill-opacity=".1" stroke="#F2A33A" stroke-opacity=".6"/>
+    <text class="mono" x="788" y="287" font-size="10" font-weight="700" fill="#F2A33A" text-anchor="middle">0 hand-written rules</text>
+
+    <line x1="32" y1="345" x2="868" y2="345" stroke="#34495A" stroke-width="2"/>
+    <line class="flow" x1="32" y1="345" x2="868" y2="345" stroke="#3FB8AF" stroke-opacity=".55" stroke-width="2"/>
+
+    <!-- node 1 -->
+    <g>
+      <rect x="32" y="300" width="144" height="92" rx="12" fill="#0F1A23" stroke="#34495A"/>
+      <rect class="act n1" x="32" y="300" width="144" height="92" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.5"/>
+      <text class="mono" x="44" y="320" font-size="9.5" fill="#3FB8AF">01 · CUSTOMER</text>
+      <text class="sans" x="44" y="338" font-size="12" font-weight="700" fill="#EDE6D8">Asks anything</text>
+      <text class="sans" x="44" y="355" font-size="10.5" fill="#8FA3B0">free-form text,</text>
+      <text class="sans" x="44" y="369" font-size="10.5" fill="#8FA3B0">any wording</text>
+      <text class="mono" x="44" y="384" font-size="9" fill="#F2A33A">custom_support(q)</text>
+    </g>
+    <!-- node 2 -->
+    <g>
+      <rect x="205" y="300" width="144" height="92" rx="12" fill="#0F1A23" stroke="#34495A"/>
+      <rect class="act n2" x="205" y="300" width="144" height="92" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.5"/>
+      <text class="mono" x="217" y="320" font-size="9.5" fill="#3FB8AF">02 · LLM CHOOSES</text>
+      <text class="sans" x="217" y="338" font-size="12" font-weight="700" fill="#EDE6D8">Reads tool schemas</text>
+      <text class="sans" x="217" y="355" font-size="10.5" fill="#8FA3B0">picks get_order or</text>
+      <text class="sans" x="217" y="369" font-size="10.5" fill="#8FA3B0">cancel_order</text>
+      <text class="mono" x="217" y="384" font-size="9" fill="#F2A33A">llm_with_tools.invoke</text>
+    </g>
+    <!-- node 3 -->
+    <g>
+      <rect x="378" y="300" width="144" height="92" rx="12" fill="#0F1A23" stroke="#34495A"/>
+      <rect class="act n3" x="378" y="300" width="144" height="92" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.5"/>
+      <text class="mono" x="390" y="320" font-size="9.5" fill="#3FB8AF">03 · TOOL CALL</text>
+      <text class="sans" x="390" y="338" font-size="12" font-weight="700" fill="#EDE6D8">Returns name + args</text>
+      <text class="sans" x="390" y="355" font-size="10.5" fill="#8FA3B0">order_id extracted</text>
+      <text class="sans" x="390" y="369" font-size="10.5" fill="#8FA3B0">from the sentence</text>
+      <text class="mono" x="390" y="384" font-size="9" fill="#F2A33A">response.tool_calls</text>
+    </g>
+    <!-- node 4 -->
+    <g>
+      <rect x="551" y="300" width="144" height="92" rx="12" fill="#0F1A23" stroke="#34495A"/>
+      <rect class="act n4" x="551" y="300" width="144" height="92" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.5"/>
+      <text class="mono" x="563" y="320" font-size="9.5" fill="#3FB8AF">04 · EXECUTE</text>
+      <text class="sans" x="563" y="338" font-size="12" font-weight="700" fill="#EDE6D8">Registry lookup</text>
+      <text class="sans" x="563" y="355" font-size="10.5" fill="#8FA3B0">runs the real function</text>
+      <text class="sans" x="563" y="369" font-size="10.5" fill="#8FA3B0">against the database</text>
+      <text class="mono" x="563" y="384" font-size="9" fill="#F2A33A">TOOLS.get(name).invoke</text>
+    </g>
+    <!-- node 5 -->
+    <g>
+      <rect x="724" y="300" width="144" height="92" rx="12" fill="#0F1A23" stroke="#34495A"/>
+      <rect class="act n5" x="724" y="300" width="144" height="92" rx="12" fill="#3FB8AF" fill-opacity=".12" stroke="#3FB8AF" stroke-width="1.5"/>
+      <text class="mono" x="736" y="320" font-size="9.5" fill="#3FB8AF">05 · REPLY</text>
+      <text class="sans" x="736" y="338" font-size="12" font-weight="700" fill="#EDE6D8">Plain-language answer</text>
+      <text class="sans" x="736" y="355" font-size="10.5" fill="#8FA3B0">tool result goes back</text>
+      <text class="sans" x="736" y="369" font-size="10.5" fill="#8FA3B0">to the LLM, no JSON</text>
+      <text class="mono" x="736" y="384" font-size="9" fill="#F2A33A">llm.invoke(prompt)</text>
+    </g>
+
+    <g class="packet"><circle cx="32" cy="345" r="9" fill="#3FB8AF" fill-opacity=".25"/><circle cx="32" cy="345" r="4.5" fill="#3FB8AF"/></g>
+
+    <text class="mono" x="32" y="414" font-size="9.5" fill="#8FA3B0">ChatOpenAI(base_url=…) on Groq · LangChain @tool + bind_tools · db_service for orders</text>
+
+    <!-- tags -->
+    <rect x="32" y="436" width="56" height="22" rx="11" fill="#F2A33A" fill-opacity=".08" stroke="#F2A33A" stroke-width="1.2"/><text class="sans" x="60" y="451" font-size="10.5" font-weight="600" fill="#F2A33A" text-anchor="middle">Python</text>
+    <rect x="96" y="436" width="80" height="22" rx="11" fill="#6DB33F" fill-opacity=".08" stroke="#6DB33F" stroke-width="1.2"/><text class="sans" x="136" y="451" font-size="10.5" font-weight="600" fill="#8FD05A" text-anchor="middle">LangChain</text>
+    <rect x="184" y="436" width="56" height="22" rx="11" fill="#4A9FD8" fill-opacity=".08" stroke="#4A9FD8" stroke-width="1.2"/><text class="sans" x="212" y="451" font-size="10.5" font-weight="600" fill="#7FBDE8" text-anchor="middle">Groq</text>
+    <rect x="248" y="436" width="104" height="22" rx="11" fill="#3FB8AF" fill-opacity=".08" stroke="#3FB8AF" stroke-width="1.2"/><text class="sans" x="300" y="451" font-size="10.5" font-weight="600" fill="#3FB8AF" text-anchor="middle">Tool calling</text>
+    <rect x="360" y="436" width="88" height="22" rx="11" fill="#D9655B" fill-opacity=".08" stroke="#D9655B" stroke-width="1.2"/><text class="sans" x="404" y="451" font-size="10.5" font-weight="600" fill="#E8887F" text-anchor="middle">Agent loop</text>
+    <text class="sans" x="868" y="451" font-size="14" font-weight="700" fill="#F2A33A" text-anchor="end">View repository →</text>
+
+    <rect class="shine" x="-140" y="0" width="70" height="490" fill="#FFFFFF" fill-opacity=".05" transform="skewX(-18)"/>
+  </g>
+  <rect x="1" y="1" width="898" height="488" rx="18" fill="none" stroke="#F2A33A" stroke-opacity=".35"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphM2ExMDk4ZS1lM2U4LTQxZmUtOGU0MS0wNjc5NWE2NmRhNTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGpl0oSvvwxG+pF9tRjaIv4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZTNmNDM1MC0zMWZhLTQ5NTAtYTViYi03Njg0YTJjZWYzMGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJBnBEl6NPNn6zHkzwc9aLQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggNMI0WwAzRPbZFr3qL/9i63rfO6lqgJ81HCht8dizojikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDpz5bVE4Sf4rquB5rHGwgYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIN/1YqY7fkRhZx3b9pkNU4h8nzVzGyyFR5hv4/0PDHgUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT6sZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEzYTEwOThlLWUzZTgtNDFmZS04ZTQxLTA2Nzk1YTY2ZGE1Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmExMDUxOWU1LTg1ZjEtNDcyYS1iZThjLWI3NGYyMjYzYTBhYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA0wjRbADNE9tkWveov/2Lret87qWqAnzUcKG3x2LOiOKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg2Tq1wmUWRzNiAlJRJzr5BvX0yn7Rxj6NRA4C5Vj1CHqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7ofxKSUhrMnFMGaPke6wMv1ZYBCFCkCFXQhY/TC4k7p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIX4Qoe7q2ru1lW3+MY87zftLZg1bGoXZKobxZB7ajkYRYgEFhdrgMX8obpgnwjqf0+WWJxWONI9xnBhWVrWJvM=</c2pa:manifest></metadata></svg>

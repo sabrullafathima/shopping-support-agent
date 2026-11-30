@@ -55,7 +55,7 @@ llm = ChatOpenAI(
     model= model_name,
     base_url= base_url,
     api_key= api_key,
-    use_responses_api= False
+    use_responses_api= True
 )
 
 # ==================================
