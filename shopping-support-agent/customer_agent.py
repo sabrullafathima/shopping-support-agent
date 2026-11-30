@@ -15,14 +15,6 @@ api_key = os.getenv("GROQ_API_KEY")
 base_url = os.getenv("LLM_BASE_URL") 
 model_name = os.getenv("LLM_MODEL")
 
-print('URL:', base_url, '| MODEL:', model_name, '| KEY SET:', bool(api_key))
-c = OpenAI(api_key=api_key, base_url=base_url)
-try:
-    r = c.chat.completions.create(model=model_name, messages=[{'role':'user','content':'Say hi'}])
-    print(r.choices[0].message.content)
-except Exception as e:
-    print('ERROR:', getattr(e, 'body', e))
-
 
 # ==================================
 # TOOLS

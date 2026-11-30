@@ -1,0 +1,544 @@
+/* =====================================================
+   01. GLOBAL THEME
+===================================================== */
+
+.stApp {
+    background:
+        radial-gradient(circle at 10% 5%,
+            rgba(28, 160, 190, 0.12),
+            transparent 32%),
+        radial-gradient(circle at 90% 45%,
+            rgba(112, 75, 210, 0.12),
+            transparent 35%),
+        #0b1220;
+
+    color: #edf4ff;
+}
+
+/* Hide default Streamlit elements */
+
+#MainMenu,
+footer {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+
+/* =====================================================
+   02. SIDEBAR
+===================================================== */
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg,
+            #101d30,
+            #0b1423);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 22px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg,
+            #16b9c7,
+            #5279f5);
+
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+
+    box-shadow: 0 0 25px rgba(22, 185, 199, 0.25);
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    color: #f4f8ff;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.sidebar-brand p {
+    margin: 4px 0 0;
+    color: #8ba0b9;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    background: rgba(39, 194, 145, 0.08);
+    border: 1px solid rgba(39, 194, 145, 0.15);
+
+    color: #8de3c4;
+    font-size: 11px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #36d69c;
+
+    box-shadow: 0 0 10px rgba(54, 214, 156, 0.7);
+
+    animation: statusPulse 2s infinite;
+}
+
+.sidebar-description {
+    color: #91a2b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+section[data-testid="stSidebar"] h3 {
+    color: #e4edfa;
+    font-size: 14px;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-footer {
+    margin-top: 55px;
+    padding: 18px 10px;
+
+    text-align: center;
+
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-icon {
+    color: #39c9d7;
+    font-size: 25px;
+}
+
+.sidebar-footer p {
+    color: #a4b4c9;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.sidebar-footer span {
+    color: #758aa4;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   03. HERO SECTION
+===================================================== */
+
+.hero-section {
+    text-align: center;
+    padding: 55px 15px 35px;
+
+    animation: fadeUp 0.8s ease both;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 17px;
+
+    border-radius: 30px;
+
+    background: rgba(27, 183, 194, 0.09);
+    border: 1px solid rgba(27, 183, 194, 0.22);
+
+    color: #75dbe0;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.hero-section h1 {
+    margin: 25px 0 12px;
+
+    color: #f3f7ff;
+
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero-section h1 span {
+    background: linear-gradient(90deg,
+            #35d1d4,
+            #648dff,
+            #a68aff);
+
+    background-size: 200% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 5s linear infinite;
+}
+
+.hero-section>p {
+    max-width: 590px;
+    margin: 0 auto;
+
+    color: #98a9c0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   04. SECTION HEADING
+===================================================== */
+
+.section-heading {
+    margin: 20px 0 20px;
+}
+
+.section-heading h3 {
+    color: #eaf2ff;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #8396af;
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   05. ACTION CARDS
+===================================================== */
+
+.action-card {
+    min-height: 190px;
+
+    padding: 22px 18px;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition: all 0.3s ease;
+
+    animation: fadeUp 0.7s ease both;
+}
+
+.action-card:hover {
+    transform: translateY(-7px);
+
+    background: rgba(255, 255, 255, 0.065);
+
+    border-color: rgba(75, 195, 220, 0.35);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.track-card {
+    border-top: 2px solid #31c9d0;
+}
+
+.cancel-card {
+    border-top: 2px solid #a17bff;
+}
+
+.help-card {
+    border-top: 2px solid #548cff;
+}
+
+.action-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    font-size: 22px;
+}
+
+.action-card h3 {
+    color: #edf4ff;
+    font-size: 15px;
+    margin: 17px 0 8px;
+}
+
+.action-card p {
+    color: #91a2b8;
+    font-size: 12px;
+    line-height: 1.8;
+
+    min-height: 43px;
+}
+
+.action-card span {
+    display: inline-block;
+    margin-top: 8px;
+
+    color: #63cbd5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+
+/* =====================================================
+   06. STREAMLIT BUTTONS
+===================================================== */
+
+.stButton button {
+    min-height: 42px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(110deg,
+            #137f91,
+            #3869ce);
+
+    border: 1px solid rgba(95, 205, 220, 0.15);
+
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.stButton button:hover {
+    background: linear-gradient(110deg,
+            #19a3ae,
+            #527fe8);
+
+    border-color: rgba(120, 220, 230, 0.4);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 20px rgba(30, 150, 190, 0.2);
+}
+
+.stButton button:focus {
+    box-shadow: 0 0 0 2px rgba(65, 195, 210, 0.25);
+}
+
+
+/* =====================================================
+   07. CHAT INTERFACE
+===================================================== */
+
+div[data-testid="stChatMessage"] {
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    animation: fadeUp 0.4s ease both;
+}
+
+div[data-testid="stChatMessage"] p {
+    color: #e5edf9;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+div[data-testid="stChatMessage"] code {
+    color: #7ce2df;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+div[data-testid="stChatMessage"] pre {
+    background: #101b2b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   08. CHAT INPUT
+===================================================== */
+
+div[data-testid="stChatInput"] {
+    background: #142237;
+
+    border: 1px solid rgba(75, 190, 210, 0.25);
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 25px rgba(30, 150, 190, 0.07);
+
+    transition: border-color 0.3s ease;
+}
+
+div[data-testid="stChatInput"]:focus-within {
+    border-color: #36bfc9;
+
+    box-shadow: 0 0 25px rgba(30, 190, 200, 0.12);
+}
+
+div[data-testid="stChatInput"] textarea {
+    color: #f2f6ff !important;
+    font-size: 14px;
+}
+
+div[data-testid="stChatInput"] textarea::placeholder {
+    color: #7f93ac;
+}
+
+
+/* =====================================================
+   09. SPINNER
+===================================================== */
+
+div[data-testid="stSpinner"] p {
+    color: #6ed5db;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   10. MAIN FOOTER
+===================================================== */
+
+.main-footer {
+    text-align: center;
+
+    padding: 35px 10px 15px;
+
+    color: #8b9bb0;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.main-footer span {
+    color: #42cbd1;
+    font-size: 16px;
+}
+
+.main-footer div {
+    margin-top: 7px;
+
+    color: #53677f;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   11. ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientFlow {
+
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+    }
+}
+
+
+/* =====================================================
+   12. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 35px 8px 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .hero-section>p {
+        font-size: 12px;
+    }
+
+    .action-card {
+        min-height: 160px;
+    }
+
+    .section-heading h3 {
+        font-size: 17px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
